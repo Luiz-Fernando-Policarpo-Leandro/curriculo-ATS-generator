@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+.venv/
+.env
+.pytest_cache/
+*.pyc
+*.pyo
+**/__pycache__/
+
+/base/**
+!/base/curriculo_exemplo.md
+
+# Generated files
+gerados/
+
+# Job applications
+vagas/
