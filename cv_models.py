@@ -10,7 +10,7 @@ class Contact:
     location: str = ""
     email: str = ""
     phone: str = ""
-    links: List[str] = field(default_factory=list)
+    links: list[str] = field(default_factory=list)
 
 
 @dataclass(slots=True)

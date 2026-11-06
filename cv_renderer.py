@@ -87,11 +87,12 @@ li {
 }
 
 .contact-list {
-    color: var(--muted);
+    color var(--muted);
     font-size: 8.6pt;
     margin: 0;
     padding: 0;
     list-style: none;
+    
 }
 
 .contact-list li {
@@ -288,12 +289,14 @@ def render_resume(resume: Resume) -> str:
     contact_items = [
         resume.contact.location,
         resume.contact.email,
-        resume.contact.phone,
-        *resume.contact.links,
+        resume.contact.phone
     ]
     contact_html = "".join(
-        f"<li>{_linkify_contact_item(item)}</li>" for item in contact_items if item
+        f"<li> {_linkify_contact_item(item)}</li>" for item in contact_items if item
     )
+    contact_links_html = "".join( f"<li>{name.title()}: {_linkify_contact_item(item)}</li>" for link_dict in resume.contact.links for name, item in link_dict.items())
+
+    contact_html = contact_html + contact_links_html
 
     sections = []
     if resume.objective:

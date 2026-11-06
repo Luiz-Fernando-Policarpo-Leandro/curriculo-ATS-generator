@@ -168,7 +168,10 @@ class MarkdownResumeParser:
             if label == "phone":
                 contact.phone = value
                 return
-            contact.links.append(value)
+            if label == "link":
+                found_name = [name for name in ["linkedin", "portifolio", "github"] if name in value.lower()]
+                if found_name:
+                    contact.links.append({found_name[0]: value})
             return
 
         if "@" in value and "." in value:
@@ -180,9 +183,7 @@ class MarkdownResumeParser:
         if value.startswith(("http://", "https://")):
             contact.links.append(value)
             return
-        if "github" in value.lower() or "linkedin" in value.lower() or "portfolio" in value.lower():
-            contact.links.append(value)
-            return
+
         if not contact.location:
             contact.location = value
 
