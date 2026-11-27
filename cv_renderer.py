@@ -302,56 +302,56 @@ def render_resume(resume: Resume) -> str:
     if resume.objective:
         sections.append(
             "<section class='section'>"
-            "<div class='section-header'><h2>Objetivo</h2></div>"
+            f"<div class='section-header'><h2>{resume.toppics["objective"]}</h2></div>"
             f"<p class='summary'>{_escape(resume.objective)}</p>"
             "</section>"
         )
     if resume.summary:
         sections.append(
             "<section class='section'>"
-            "<div class='section-header'><h2>Resumo</h2></div>"
+            f"<div class='section-header'><h2>{resume.toppics["summary"]}</h2></div>"
             f"<p class='summary'>{_escape(resume.summary)}</p>"
             "</section>"
         )
     if resume.skills:
         sections.append(
             "<section class='section'>"
-            "<div class='section-header'><h2>Competências</h2></div>"
+            f"<div class='section-header'><h2>{resume.toppics["skills"]}</h2></div>"
             f"{_render_skills(resume.skills)}"
             "</section>"
         )
     if resume.experiences:
         sections.append(
             "<section class='section'>"
-            "<div class='section-header'><h2>Experiência</h2></div>"
+            f"<div class='section-header'><h2>{resume.toppics["experiences"]}</h2></div>"
             f"{_render_experience(resume.experiences)}"
             "</section>"
         )
     if resume.projects:
         sections.append(
             "<section class='section'>"
-            "<div class='section-header'><h2>Projetos</h2></div>"
+            f"<div class='section-header'><h2>{resume.toppics["projects"]}</h2></div>"
             f"{_render_projects(resume.projects)}"
             "</section>"
         )
     if resume.education:
         sections.append(
             "<section class='section'>"
-            "<div class='section-header'><h2>Formação</h2></div>"
+            f"<div class='section-header'><h2>{resume.toppics["education"]}</h2></div>"
             f"{_render_education(resume.education)}"
             "</section>"
         )
     if resume.certifications:
         sections.append(
             "<section class='section'>"
-            "<div class='section-header'><h2>Certificações</h2></div>"
+            f"<div class='section-header'><h2>{resume.toppics["certifications"]}</h2></div>"
             f"{_render_certifications(resume.certifications)}"
             "</section>"
         )
     if resume.languages:
         sections.append(
             "<section class='section'>"
-            "<div class='section-header'><h2>Idiomas</h2></div>"
+            f"<div class='section-header'><h2>{resume.toppics["language"]}</h2></div>"
             f"{_render_languages(resume.languages)}"
             "</section>"
         )

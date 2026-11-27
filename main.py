@@ -7,8 +7,8 @@ from langchain_core.prompts import ChatPromptTemplate
 from config import CURRICULO_BASE, VAGAS_DIR, GERADOS_DIR
 from converter_curriculo import convert_content_to_pdf
 from converter_carta import convert_carta_content_to_pdf
-from prompt.prompt_curriculo_backup import SYSTEM_PROMPT as CURRICULO_SYSTEM_PROMPT
-from prompt.prompt_curriculo_backup import HUMAN_TEMPLATE as CURRICULO_HUMAN_TEMPLATE
+from prompt.prompt_curriculo import SYSTEM_PROMPT as CURRICULO_SYSTEM_PROMPT
+from prompt.prompt_curriculo import HUMAN_TEMPLATE as CURRICULO_HUMAN_TEMPLATE
 from prompt.prompt_carta import SYSTEM_PROMPT as CARTA_SYSTEM_PROMPT
 from prompt.prompt_carta import HUMAN_TEMPLATE as CARTA_HUMAN_TEMPLATE
 from utils.llm import get_llm

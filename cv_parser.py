@@ -27,6 +27,7 @@ class MarkdownResumeParser:
         self.lines = content.splitlines()
 
     def parse(self) -> Resume:
+        section = {}
         resume = Resume()
         sections = self._split_sections()
 
@@ -39,25 +40,34 @@ class MarkdownResumeParser:
         for section_name, lines in sections.items():
             if section_name == "__preamble__":
                 continue
-
+            
             normalized_name = self._normalize_section_name(section_name)
             if normalized_name in {"RESUMOPROFISSIONAL", "SUMMARY"}:
+                resume.toppics["summary"] = normalized_name
                 resume.summary = self._clean_text(self._join_non_empty(lines))
-            elif normalized_name == "OBJETIVO":
+            elif normalized_name in {"OBJETIVO", "OBJECTIVE"}:
+                resume.toppics["objective"] = normalized_name
                 resume.objective = self._clean_text(self._join_non_empty(lines))
-            elif normalized_name in {"PROJETOS", "PROJECT", "PROJECTS", "GITHUB"}:
+            elif normalized_name in {"PROJETOS", "PROJECT", "PROJECTS", "GITHUB"}:   
+                resume.toppics["projects"] = normalized_name
                 resume.projects = self._parse_projects(lines)
-            elif normalized_name in {"FORMACAO", "EDUCATION"}:
+            elif normalized_name in {"FORMACAO", "EDUCATION"}:   
+                resume.toppics["education"] = normalized_name             
                 resume.education = self._parse_education(lines)
             elif normalized_name in {"IDIOMAS", "LANGUAGES"}:
+                resume.toppics["language"] = normalized_name              
                 resume.languages = self._parse_list_lines(lines)
             elif normalized_name in {"COMPETENCIASTECNICAS", "SKILLS", "HABILIDADES", "HARDSKILLS", "SOFTSKILLS"}:
+                resume.toppics["skills"] = normalized_name               
                 resume.skills = self._parse_skills(lines)
             elif normalized_name in {"CONQUISTAS", "ACHIEVEMENTS"}:
+                resume.toppics["achievements"] = normalized_name             
                 resume.achievements = self._parse_projects(lines)
             elif normalized_name in {"EXPERIENCIA", "EXPERIENCE"}:
+                resume.toppics["experiences"] = normalized_name              
                 resume.experiences = self._parse_experience(lines)
             elif normalized_name in {"CERTIFICACOES", "CERTIFICATIONS"}:
+                resume.toppics["certifications"] = normalized_name             
                 resume.certifications = self._parse_certifications(lines)
             else:
                 resume.extra_sections.append(Section(title=section_name, items=[self._join_non_empty(lines)]))

@@ -57,6 +57,7 @@ class CertificationItem:
 
 @dataclass(slots=True)
 class Resume:
+    toppics: dict[str,str] = field(default_factory=dict)
     name: str = ""
     contact: Contact = field(default_factory=Contact)
     objective: str = ""
